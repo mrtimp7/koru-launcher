@@ -11,6 +11,7 @@
     />
     <link rel="icon" href="koru.png" />
     <link rel="stylesheet" href="style.css" />
+    <script src="galeri.js" defer></script>
   </head>
   <body>
     <main>
@@ -18,6 +19,7 @@
         <header>
           <a class="logo" href="./"><img src="koru.png" alt="" />Koru</a>
           <nav>
+            <a href="#galeri">Galeri</a>
             <a href="#ozellikler">Özellikler</a
             ><a href="#beta">Beta <span>↘</span></a>
           </nav>
@@ -35,8 +37,93 @@
             >İndir <span>Yakında</span>
           </button>
         </section>
-        <a class="down" href="#ozellikler" aria-label="Özelliklere git">↓</a>
+        <a class="down" href="#galeri" aria-label="Ekran görüntülerine git"
+          >↓</a
+        >
       </div>
+      <section
+        id="galeri"
+        aria-label="Koru ekran görüntüleri"
+        aria-roledescription="galeri"
+      >
+        <div class="galleryHead">
+          <h2>Koru’ya yakından bak.</h2>
+          <div class="controls">
+            <button aria-label="Önceki ekran" data-step="-1">←</button>
+            <button aria-label="Sonraki ekran" data-step="1">→</button>
+          </div>
+        </div>
+        <div class="tour">
+          <div
+            class="rail"
+            tabindex="0"
+            aria-label="Ekran görüntüleri. Ok tuşlarıyla gez, büyütmek için görsele tıkla."
+          >
+            <a
+              href="profiller.png"
+              data-title="Oyun profilleri"
+              data-copy="Son oynadığın tarihi, paketteki mod sayısını ve oyun süreni aynı kartta gör. Sağ tıkla profil klasörünü aç veya modlarına geç."
+              ><img
+                src="profiller.png"
+                alt="Koru ana sayfasında Vanilla ve iki Fabric profilinin kartları"
+                loading="lazy"
+            /></a>
+            <a
+              href="modlar.png"
+              data-title="Mod keşfi"
+              data-copy="Modrinth’te 19 kategori arasında gez. Sonuçları indirme sayısına veya güncelleme tarihine göre sırala. Aramanı değiştirsen de seçtiğin modlar listede kalır."
+              ><img
+                src="modlar.png"
+                alt="Modlar ekranında kategori filtresi ve Modrinth sonuçları"
+                loading="lazy"
+            /></a>
+            <a
+              href="paketler.png"
+              data-title="Paket yönetimi"
+              data-copy="Kurulu modları adlarıyla ara ve sürümlerini karşılaştır. Bağımlılık etiketi, başka bir modun çalışması için eklenen dosyaları gösterir."
+              ><img
+                src="paketler.png"
+                alt="Paketlerim ekranında kurulu Fabric modları ve sürümleri"
+                loading="lazy"
+            /></a>
+            <a
+              href="ayarlar.png"
+              data-title="Oyun ayarları"
+              data-copy="Genel sekmesinden tüm profiller için bir başlangıç ayarı belirle. Keşif paketinde görüş mesafesini artırırken diğer profillerin ayarlarını koru."
+              ><img
+                src="ayarlar.png"
+                alt="Koru’da genel ayarlar ve profile özel oyun seçenekleri"
+                loading="lazy"
+            /></a>
+            <a
+              href="mcp.png"
+              data-title="MCP bağlantıları"
+              data-copy="Codex, Antigravity, Claude Code veya OpenCode için Koru bağlantısını kur. Hazır örneklerden birini kopyalayıp asistanına gönderebilirsin."
+              ><img
+                src="mcp.png"
+                alt="MCP ekranında bağlantı kartları ve örnek istekler"
+                loading="lazy"
+            /></a>
+          </div>
+          <div class="caption">
+            <div aria-live="polite" aria-atomic="true">
+              <small id="counter"></small>
+              <h3 id="screenName"></h3>
+              <p id="summary"></p>
+            </div>
+            <div class="dots"></div>
+            <button id="expand">Görseli büyüt ↗</button>
+          </div>
+        </div>
+        <dialog aria-label="Büyütülmüş ekran görüntüsü">
+          <img alt="" />
+          <div class="controls">
+            <button data-step="-1" aria-label="Önceki görsel">←</button
+            ><button id="close">Kapat</button
+            ><button data-step="1" aria-label="Sonraki görsel">→</button>
+          </div>
+        </dialog>
+      </section>
       <section id="ozellikler">
         <h2>Yeni bir dünya, yeni bir profil.</h2>
         <div class="features">
@@ -48,8 +135,9 @@
             </svg>
             <h3>Modlarını seç</h3>
             <p>
-              Modrinth’te sürümüne uygun modları kategoriye göre bul. Koru
-              gerekli bağımlılıkları da pakete ekler.
+              Minecraft sürümünü seçip bir Fabric paketi oluştur. Koru gerekli
+              bağımlılıkları bulur ve indirilen dosyaların bütünlüğünü kontrol
+              eder. Yeni bir mod eklerken kurulu sürümleri korur.
             </p>
           </article>
           <article>
@@ -60,8 +148,9 @@
             </svg>
             <h3>Profilleri ayrı tut</h3>
             <p>
-              Keşif paketinde görüş mesafesini artır, kalabalık mod paketinde
-              performansa öncelik ver. Dünyaların da ayrı klasörlerde kalır.
+              Her Fabric paketinin dünyaları kendi klasöründe durur. Yanlışlıkla
+              bir profili silersen Silinen profiller bölümünden dünyaları ve
+              kayıtlı oyun süresiyle birlikte geri yükleyebilirsin.
             </p>
           </article>
           <article>
@@ -70,8 +159,41 @@
             </svg>
             <h3>Paketi tarif et</h3>
             <p>
-              Koru’yu MCP ile kodlama asistanına bağla. “Harita ve hızlı hasat
-              ekle, sonra paketi test et” diye iste.
+              “JourneyMap ve AppleSkin ekle, sürüm çakışması varsa önce bana
+              göster” diye iste. Asistanın MCP üzerinden paketi inceleyebilir ve
+              değişiklikten önce modların yedeğini alabilir.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24">
+              <path d="m8 3-6 4 3 5 2-1v10h10V11l2 1 3-5-6-4a4 4 0 0 1-8 0Z" />
+            </svg>
+            <h3>Skinini üç boyutlu incele</h3>
+            <p>
+              Yerel hesabına PNG biçiminde skin ve pelerin yükle. Karakteri
+              fareyle döndürüp pelerinin arkadan nasıl göründüğüne bak. Koru
+              uyumlu sürümlerde CustomSkinLoader’ı otomatik kurar.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 1 0 10 10A9 9 0 0 1 12 2Z" />
+            </svg>
+            <h3>Rengini seç</h3>
+            <p>
+              Koru’yu dokuz dilde kullanabilirsin. Orman, Okyanus, Leylak ve Gün
+              batımı temalarından birini seç. Kar yağışını ve yılbaşı ışıklarını
+              seçtiğin renkten bağımsız açıp kapat.
+            </p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5" /></svg>
+            <h3>Açılışı test et</h3>
+            <p>
+              Asistanından güvenilir modlarını geçici bir klasörde başlatmasını
+              iste. Test dünyalarını açmadan oyunun arayüz yükleme aşamasını
+              kontrol eder. Oyun çökerse asistanın günlüğü ve varsa çökme
+              raporunu okuyabilir.
             </p>
           </article>
         </div>

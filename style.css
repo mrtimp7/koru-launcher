@@ -274,3 +274,192 @@ footer {
     scroll-behavior: auto;
   }
 }
+#galeri {
+  padding: 60px var(--edge) 34px;
+  background: radial-gradient(ellipse at 26% 52%, #163b31, transparent 64%);
+}
+.galleryHead,
+.controls,
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.galleryHead {
+  justify-content: space-between;
+  margin-bottom: 38px;
+}
+#galeri button {
+  cursor: pointer;
+  margin: 0;
+  background: transparent;
+  color: var(--mint);
+  padding: 0;
+}
+#galeri .controls button {
+  height: 46px;
+  min-width: 46px;
+  justify-content: center;
+  border: 1px solid #ffffff45;
+  border-radius: 30px;
+  font-size: 22px;
+  color: white;
+  transition: background 0.2s;
+}
+#galeri .controls button:hover {
+  background: #2a5143;
+}
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(260px, 1fr);
+  gap: 5%;
+  align-items: center;
+}
+.rail {
+  display: flex;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  border: 1px solid #ffffff25;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px #0005;
+  scroll-behavior: smooth;
+}
+.rail a {
+  flex: none;
+  width: 100%;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+.rail img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1230/790;
+}
+.caption small {
+  color: var(--mint);
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+.caption h3 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+.caption p {
+  min-height: 9em;
+}
+.dots {
+  margin: 12px 0;
+  gap: 2px;
+}
+#galeri .dots button {
+  width: 29px;
+  height: 34px;
+  justify-content: center;
+}
+.dots button:after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 10px;
+  background: #55726b;
+}
+.dots button[aria-current="true"]:after {
+  width: 26px;
+  background: var(--mint);
+}
+#galeri #expand {
+  font-size: 14px;
+  min-height: 40px;
+}
+dialog {
+  padding: 0;
+  background: transparent;
+  border: none;
+  max-width: 96vw;
+  max-height: 96dvh;
+}
+dialog::backdrop {
+  background: #020909ed;
+}
+dialog img {
+  display: block;
+  width: min(94vw, 1320px);
+  max-height: calc(94dvh - 65px);
+  object-fit: contain;
+}
+dialog .controls {
+  margin-top: 12px;
+  justify-content: center;
+}
+#galeri #close {
+  font-size: 15px;
+  padding: 0 20px;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.features {
+  row-gap: 42px;
+}
+@media (max-width: 900px) {
+  .tour {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .caption p {
+    min-height: 0;
+  }
+  .caption {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .caption > div:first-child {
+    grid-column: 1/-1;
+  }
+  .caption h3 {
+    margin: 8px 0;
+  }
+  .galleryHead {
+    margin-bottom: 24px;
+  }
+  #galeri {
+    padding-top: 35px;
+    padding-bottom: 0;
+  }
+  .rail {
+    border-radius: 10px;
+  }
+  #galeri .controls button {
+    min-width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 430px) {
+  nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+  nav span {
+    display: none;
+  }
+  .galleryHead h2 {
+    font-size: 26px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  #galeri .dots button {
+    width: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    scroll-behavior: auto;
+  }
+}
