@@ -2,7 +2,7 @@
   <img src="./koru.png" width="88" alt="Koru logosu">
   <h1>Koru Launcher</h1>
   <p>Minecraft Java Edition için Fabric mod paketlerini ve oyun profillerini yöneten Windows başlatıcısı.</p>
-  <p><strong>Windows betası yakında</strong> · <a href="https://mrtimp7.github.io/koru-launcher/">Tanıtım sitesi</a> · <a href="https://github.com/mrtimp7/koru-launcher/releases">Sürümler</a></p>
+  <p><strong>Windows betası yakında</strong> · <a href="https://mrtimp7.github.io/koru-launcher/">Tanıtım sitesi</a> · <a href="https://github.com/mrtimp7/koru-launcher/releases">Sürümler</a> · <a href="https://discord.gg/fHH4BMUHH7">Discord’a katıl</a></p>
 </div>
 
 ![Koru Launcher’ın gün batımında göl ve orman manzarası](./hero.png)

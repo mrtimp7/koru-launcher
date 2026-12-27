@@ -136,6 +136,31 @@ button {
   cursor: not-allowed;
   opacity: 1;
 }
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.intro-actions button { margin: 0; }
+.discord {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 15px 22px;
+  background: #4d54d8;
+  color: white;
+  border-radius: 15px;
+  font-size: 17px;
+  font-weight: 800;
+  transition: background .2s;
+}
+.discord:hover, .discord:focus-visible { background: #383fb9; }
+#beta a { color: var(--mint); text-decoration: underline; text-underline-offset: 4px; }
+@media(max-width: 480px) {
+  .intro-actions > * { width: 100%; justify-content: center; }
+}
 button span {
   font-size: 13px;
   padding: 5px 11px;
